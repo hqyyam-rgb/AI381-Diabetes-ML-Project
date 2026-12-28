@@ -50,4 +50,15 @@ flowchart TD
     Tracing -.->|"Optional OTLP/HTTP"| Collector["OpenTelemetry Collector"]
 
     API --> Metrics["Prometheus Metrics"]
+
+## Kubernetes Monitoring & Alerting
+
+- **Prometheus:** Collects application and Kubernetes metrics.
+- **ServiceMonitor:** `default/diabetes-api` scrapes the API `/metrics` endpoint every 30 seconds.
+- **Grafana:** Provides dashboards for API request rate, 5xx errors, P95 latency, prediction labels, CPU, and memory.
+- **SLO Alert:** `DiabetesAPIHighErrorRate` alerts when the API 5xx error rate exceeds 5% for 2 minutes.
+- **Metrics Server:** Provides resource metrics used by `kubectl top`.
+- **Monitoring Resources:** The dashboard is stored in `monitoring/diabetes-dashboard.json`, and the alert rule is stored in `monitoring/slo-alert.yaml`.
+
+Prometheus and Grafana run in the `monitoring` namespace. Argo CD runs in `argocd`, while the API and Ollama run in `default`.
 ```
