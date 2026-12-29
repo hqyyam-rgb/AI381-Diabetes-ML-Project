@@ -14,8 +14,20 @@ The following Argo CD installation commands are for first-time setup only. Skip 
 
 ```bash
 kubectl create namespace argocd
-kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
 ```
+
+Install Prometheus and Grafana **before** applying the application (first time only). `k8s/servicemonitor.yaml` needs the CRDs from this chart, otherwise the Argo CD sync fails:
+
+```bash
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo update
+helm install monitoring prometheus-community/kube-prometheus-stack -n monitoring --create-namespace
+kubectl apply -f monitoring/slo-alert.yaml   # not managed by Argo CD
+minikube addons enable metrics-server        # needed for kubectl top
+```
+
+Then import `monitoring/diabetes-dashboard.json` in Grafana (Dashboards > New > Import).
 
 Apply the Argo CD application:
 
@@ -56,6 +68,14 @@ curl -X POST "http://127.0.0.1:8000/predict" \
     "DiabetesPedigreeFunction": 0.5,
     "Age": 35
   }'
+```
+
+Chat with the assistant (needs the Ollama pod to be `Ready`; the first start downloads the model):
+
+```bash
+curl -X POST "http://127.0.0.1:8000/chat" \
+  -H "Content-Type: application/json" \
+  -d '{"message": "What is diabetes?"}'
 ```
 
 ## 4. Rollback & Troubleshooting
