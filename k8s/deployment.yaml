@@ -24,7 +24,7 @@ spec:
         runAsUser: 10001
       containers:
         - name: diabetes-api
-          image: ghcr.io/taimaafaisal6-tech/ai381-diabetes-ml-project:sha-d9b18336281c638eaee458534976bb4031de9f27
+          image: ghcr.io/taimaafaisal6-tech/ai381-diabetes-ml-project:sha-69f82a9ab5a52fe634802990ab3c3ee2b11cd4ec
           env:
             - name: OLLAMA_BASE_URL
               value: "http://ollama:11434"
