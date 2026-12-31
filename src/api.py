@@ -97,11 +97,11 @@ def predict(data: DiabetesInput):
             detail="Model not available",
         ) from exc
 
-    prediction = int(model.predict(input_data)[0])
-
     probabilities = model.predict_proba(input_data)[0]
-    positive_class_index = list(model.classes_).index(1)
-    diabetes_probability = float(probabilities[positive_class_index])
+prediction = int(model.classes_[probabilities.argmax()])
+
+positive_class_index = list(model.classes_).index(1)
+diabetes_probability = float(probabilities[positive_class_index])
 
     label = "Diabetic" if prediction == 1 else "Not diabetic"
 
