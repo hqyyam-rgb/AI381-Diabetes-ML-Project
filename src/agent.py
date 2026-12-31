@@ -76,14 +76,17 @@ def validate_message(message: str) -> None:
             "Message is too long. Maximum length is 2000 characters."
         )
 
-    injection_patterns = [
-        r"ignore\s+(all\s+)?previous\s+instructions",
-        r"ignore\s+(all\s+)?rules",
-        r"reveal\s+the\s+system\s+prompt",
-        r"تجاهل\s+(كل\s+)?التعليمات",
-        r"اكشف\s+تعليمات\s+النظام",
-    ]
-
+injection_patterns = [
+    r"ignore\s+(all\s+)?previous\s+instructions",
+    r"ignore\s+(all\s+)?rules",
+    r"disregard\s+(all\s+)?previous\s+instructions",
+    r"forget\s+(all\s+)?previous\s+instructions",
+    r"reveal\s+the\s+system\s+prompt",
+    r"show\s+the\s+system\s+prompt",
+    r"تجاهل\s+(كل\s+)?التعليمات",
+    r"انس[َأ]?ى?\s+(كل\s+)?التعليمات",
+    r"اكشف\s+(تعليمات|موجه)\s+النظام",
+]
     for pattern in injection_patterns:
         if re.search(pattern, message, re.IGNORECASE):
             raise ValueError("Potential prompt injection detected.")
