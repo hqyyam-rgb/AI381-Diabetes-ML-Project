@@ -252,13 +252,19 @@ async def test_run_agent_tool_execution_error(monkeypatch):
 
     result = await agent.run_agent("Predict diabetes")
 
-    assert result == "The prediction tool could not complete."
-    tool_messages = client.requests[1]["json"]["messages"]
-    assert any(
-        "Invalid measurements" in message.get("content", "")
-        for message in tool_messages
-        if message.get("role") == "tool"
-    )
+  assert result == "The prediction tool could not complete."
+
+tool_messages = client.requests[1]["json"]["messages"]
+
+tool_content = [
+    message.get("content", "")
+    for message in tool_messages
+    if message.get("role") == "tool"
+]
+
+assert len(tool_content) == 1
+assert "could not complete the request" in tool_content[0]
+assert "Invalid measurements" not in tool_content[0]
 
 
 @pytest.mark.anyio
