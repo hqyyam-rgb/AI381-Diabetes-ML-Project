@@ -233,9 +233,14 @@ async def run_agent(message: str) -> str:
                     arguments = function.get("arguments", {})
 
                     try:
-                        tool_result = execute_diabetes_tool(arguments)
-                    except Exception as exc:
-                        tool_result = {"error": str(exc)}
+    tool_result = execute_diabetes_tool(arguments)
+except Exception:
+    tool_result = {
+        "error": (
+            "The prediction tool could not complete the request. "
+            "Please check the input measurements."
+        )
+    }
 
                     messages.append(
                         {
